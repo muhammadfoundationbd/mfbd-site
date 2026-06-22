@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মুহম্মদ ফাউন্ডেশন | মানবতার কল্যাণে আমাদের প্রয়োগ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600;700;800&family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light-main: #FAFBFC;
+            --bg-white: #FFFFFF;
+            --brand-blue: #1A56DB;
+            --text-main: #1F2937;
+            --border-light: #E5E7EB;
+        }
+        body {
+            font-family: 'Anek Bangla', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light-main);
+            color: var(--text-main);
+        }
+        .logo-font { font-family: 'Cinzel', serif; }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .card-shadow-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-light);
+        }
+        .card-shadow-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(26, 86, 219, 0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        .projectSwiper .swiper-wrapper {
+            transition-timing-function: linear !important;
+        }
+        .hero-split-clip {
+            clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        @media (max-width: 1023px) {
+            .hero-split-clip { clip-path: none; }
+        }
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .swiper-slide { height: auto !important; }
+        
+        .peer:checked + .bkash-btn { border-color: #D12053; color: #D12053; background-color: #FFF0F5; box-shadow: 0 0 0 1px #D12053; }
+        .peer:checked + .nagad-btn { border-color: #F7921E; color: #F7921E; background-color: #FFF5EE; box-shadow: 0 0 0 1px #F7921E; }
+        .peer:checked + .rocket-btn { border-color: #8C3494; color: #8C3494; background-color: #FAF0FA; box-shadow: 0 0 0 1px #8C3494; }
+        .peer:checked + .upay-btn { border-color: #005A9C; color: #005A9C; background-color: #F0F8FF; box-shadow: 0 0 0 1px #005A9C; }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-blue-500 selection:text-white">
+
+    <header class="fixed top-0 left-0 w-full z-40 glass-light">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex flex-col items-start group">
+                <span class="logo-font text-lg font-black tracking-wider leading-none text-blue-600">MUHAMMAD</span>
+                <span class="logo-font text-[8px] font-bold tracking-[0.35em] text-gray-500 leading-none mt-0.5">FOUNDATION</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-bold tracking-wide uppercase text-gray-600">
+                <a href="#hero" class="hover:text-blue-600 transition-colors">হোম</a>
+                <a href="#projects" class="hover:text-blue-600 transition-colors">প্রজেক্টসমূহ</a>
+                <a href="#donate" class="hover:text-blue-600 transition-colors">অনুদানের ফরম</a>
+                <a href="#leaderboard" class="hover:text-blue-600 transition-colors">কন্ট্রিবিউটরস</a>
+                <a href="#about" class="hover:text-blue-600 transition-colors">আমাদের লক্ষ্য</a>
+                <a href="#contact" class="hover:text-blue-600 transition-colors">যোগাযোগ</a>
+            </nav>
+            <button id="menuTrigger" class="w-9 h-9 flex flex-col justify-center items-center space-y-1.5 focus:outline-none z-50 text-blue-600">
+                <span id="line1" class="w-5 h-0.5 bg-current transform transition-all duration-300 rounded-full"></span>
+                <span id="line2" class="w-5 h-0.5 bg-current transition-all duration-300 rounded-full"></span>
+                <span id="line3" class="w-5 h-0.5 bg-current transform transition-all duration-300 rounded-full"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="fixed inset-0 z-30 bg-gray-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="w-72 h-full bg-white p-6 pt-24 flex flex-col space-y-4 text-sm font-semibold transform -translate-x-full transition-transform duration-300 text-gray-700 shadow-xl">
+            <a href="#hero" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">হোম</a>
+            <a href="#projects" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">প্রজেক্টসমূহ</a>
+            <a href="#donate" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">অনুদানের ফরম</a>
+            <a href="#leaderboard" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">কন্ট্রিবিউটরস</a>
+            <a href="#about" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">আমাদের লক্ষ্য</a>
+            <a href="#contact" onclick="closeDrawer()" class="hover:text-blue-600 p-2 rounded-lg hover:bg-gray-50">যোগাযোগ</a>
+        </div>
+    </div>
+
+    <section id="hero" class="relative min-h-screen flex flex-col lg:flex-row items-center justify-between pt-16 overflow-hidden bg-white z-10">
+        <div class="w-full lg:w-[48%] px-6 md:px-12 lg:pl-16 xl:pl-24 py-16 text-left z-20">
+            <span class="reveal-element inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-wider mb-6 border border-blue-100">শতভাগ স্বচ্ছ সামাজিক উদ্যোগ</span>
+            <h1 class="reveal-element text-4xl md:text-5xl xl:text-6xl font-black tracking-tight text-gray-900 mb-6 leading-tight">
+                আপনার সততা ও <br class="hidden md:inline">ক্ষুদ্র উপহারে <br>
+                <span class="text-blue-600">জেগে উঠুক অসহায় প্রাণ</span>
+            </h1>
+            <p class="reveal-element text-gray-500 text-sm md:text-base max-w-xl mb-10 font-normal leading-relaxed">
+                মুহম্মদ ফাউন্ডেশনের মাধ্যমে আপনার যাকাত, সদকা কিংবা সাধারণ তহবিল সরাসরি পৌঁছে যায় মাঠপর্যায়ের প্রকৃত সংকটে থাকা মানুষের দোরগোড়ায়। আমরা প্রচারে নয়, সরাসরি টেকসই ইমপ্যাক্ট তৈরিতে বিশ্বাসী।
+            </p>
+            <div class="reveal-element flex flex-col sm:flex-row items-center gap-4">
+                <a href="#donate" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 text-white font-bold tracking-wide hover:bg-blue-700 shadow-lg shadow-blue-600/10 active:scale-98 transition-all duration-300 text-center">
+                    ফান্ড প্রদান করুন <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </a>
+                <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-gray-200 bg-gray-50 text-gray-700 font-bold hover:bg-gray-100 active:scale-98 transition-all duration-300 text-center">
+                    চলতি প্রজেক্টসমূহ
+                </a>
+            </div>
+        </div>
+        <div class="w-full lg:w-[54%] h-[360px] lg:h-screen relative lg:absolute lg:right-0 lg:top-0 hero-split-clip z-10 bg-gray-100">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/40 to-transparent lg:z-10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent lg:hidden z-10"></div>
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200" alt="Charity" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 relative overflow-hidden z-10 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 mb-16">
+            <div class="reveal-element">
+                <span class="text-teal-600 font-bold uppercase tracking-wider text-xs block mb-2">অনগোয়িং প্রজেক্টস</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900">যেখানে সরাসরি অনুদান প্রয়োজন</h2>
+            </div>
+        </div>
+
+        <div class="w-full reveal-element">
+            <div class="swiper projectSwiper !px-6 overflow-visible">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide w-[350px] bg-white rounded-2xl p-5 flex flex-col justify-between shadow-sm card-shadow-hover">
+                        <div>
+                            <div class="w-full h-44 rounded-xl overflow-hidden mb-5 bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&q=80&w=600" alt="Water" class="w-full h-full object-cover">
+                            </div>
+                            <span class="px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-md text-[11px] font-bold tracking-wide border border-blue-100">বিশুদ্ধ পানি খাত</span>
+                            <h3 class="text-base font-bold text-gray-900 mt-3 mb-2">উপকূলীয় অঞ্চলে গভীর নলকূপ স্থাপন</h3>
+                            <p class="text-gray-500 text-xs font-normal line-clamp-2">লবণাক্ত ও তীব্র পানি সংকটে থাকা দক্ষিণাঞ্চলের প্রত্যন্ত গ্রামগুলোতে গভীর সাবমার্সিবল নলকূপ স্থাপন প্রকল্প।</p>
+                        </div>
+                        <button onclick="openModal(1)" class="mt-6 w-full py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">বিস্তারিত দেখুন</button>
+                    </div>
+
+                    <div class="swiper-slide w-[350px] bg-white rounded-2xl p-5 flex flex-col justify-between shadow-sm card-shadow-hover">
+                        <div>
+                            <div class="w-full h-44 rounded-xl overflow-hidden mb-5 bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600" alt="Education" class="w-full h-full object-cover">
+                            </div>
+                            <span class="px-2.5 py-0.5 bg-teal-50 text-teal-600 rounded-md text-[11px] font-bold tracking-wide border border-teal-100">শিক্ষা সহায়তা</span>
+                            <h3 class="text-base font-bold text-gray-900 mt-3 mb-2">সুবিধাবঞ্চিত শিশুদের শিক্ষা সামগ্রী</h3>
+                            <p class="text-gray-500 text-xs font-normal line-clamp-2">চরাঞ্চল ও বস্তি এলাকার প্রাথমিক স্তরের শিক্ষার্থীদের স্কুল ব্যাগ, বই-খাতা এবং পুষ্টিকর টিফিন সরবরাহ।</p>
+                        </div>
+                        <button onclick="openModal(2)" class="mt-6 w-full py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">বিস্তারিত দেখুন</button>
+                    </div>
+
+                    <div class="swiper-slide w-[350px] bg-white rounded-2xl p-5 flex flex-col justify-between shadow-sm card-shadow-hover">
+                        <div>
+                            <div class="w-full h-44 rounded-xl overflow-hidden mb-5 bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=600" alt="Medical" class="w-full h-full object-cover">
+                            </div>
+                            <span class="px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-md text-[11px] font-bold tracking-wide border border-blue-100">চিকিৎসা তহবিল</span>
+                            <h3 class="text-base font-bold text-gray-900 mt-3 mb-2">জরুরী ও জটিল ব্যাধি চিকিৎসা সহায়তা</h3>
+                            <p class="text-gray-500 text-xs font-normal line-clamp-2">অসহায় ক্যানসার, কিডনি ও হৃদরোগে আক্রান্ত নিম্নবিত্ব রোগীদের জীবনরক্ষাকারী ঔষধ ও অপারেশন খরচ প্রদান।</p>
+                        </div>
+                        <button onclick="openModal(3)" class="mt-6 w-full py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">বিস্তারিত দেখুন</button>
+                    </div>
+
+                    <div class="swiper-slide w-[350px] bg-white rounded-2xl p-5 flex flex-col justify-between shadow-sm card-shadow-hover">
+                        <div>
+                            <div class="w-full h-44 rounded-xl overflow-hidden mb-5 bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=80&w=600" alt="Winter" class="w-full h-full object-cover">
+                            </div>
+                            <span class="px-2.5 py-0.5 bg-teal-50 text-teal-600 rounded-md text-[11px] font-bold tracking-wide border border-teal-100">শীতবস্ত্র বিতরণ</span>
+                            <h3 class="text-base font-bold text-gray-900 mt-3 mb-2">উত্তরাঞ্চলের শীতার্তদের কম্বল ও সোয়েটার</h3>
+                            <p class="text-gray-500 text-xs font-normal line-clamp-2">শৈত্যপ্রবাহে বিপর্যস্ত কুড়িগ্রাম ও পঞ্চগড়ের প্রত্যন্ত এলাকায় সরাসরি পরিবারের হাতে ভারী কম্বল ও শীতবস্ত্র বন্টন।</p>
+                        </div>
+                        <button onclick="openModal(4)" class="mt-6 w-full py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">বিস্তারিত দেখুন</button>
+                    </div>
+
+                    <div class="swiper-slide w-[350px] bg-white rounded-2xl p-5 flex flex-col justify-between shadow-sm card-shadow-hover">
+                        <div>
+                            <div class="w-full h-44 rounded-xl overflow-hidden mb-5 bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=600" alt="Employment" class="w-full h-full object-cover">
+                            </div>
+                            <span class="px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-md text-[11px] font-bold tracking-wide border border-blue-100">যাকাত প্রজেক্ট</span>
+                            <h3 class="text-base font-bold text-gray-900 mt-3 mb-2">স্বাবলম্বী কর্মসংস্থান প্রকল্প</h3>
+                            <p class="text-gray-500 text-xs font-normal line-clamp-2">দরিদ্র ও কর্মক্ষম ব্যক্তিদের রিকশা, ভ্যান, সেলাই মেশিন অথবা ক্ষুদ্র ব্যবসার মূলধন দিয়ে স্থায়ী পুনর্বাসন।</p>
+                        </div>
+                        <button onclick="openModal(5)" class="mt-6 w-full py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">বিস্তারিত দেখুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="projectModal" class="fixed inset-0 z-50 bg-gray-900/40 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white max-w-xl w-full rounded-2xl p-8 relative transform scale-95 transition-all duration-300 shadow-xl border border-gray-100">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <span id="modalCategory" class="px-2.5 py-0.5 bg-blue-50 text-blue-600 rounded-md text-[11px] font-bold uppercase mb-4 inline-block border border-blue-100">ক্যাটাগরি</span>
+            <h3 id="modalTitle" class="text-lg font-bold text-gray-900 mb-3">...</h3>
+            <p id="modalDesc" class="text-gray-600 font-normal text-sm leading-relaxed mb-6 border-l-2 border-blue-600 pl-4">...</p>
+            <div class="mb-2 flex justify-between text-xs font-bold text-gray-500">
+                <span class="text-teal-600 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-ping"></span> প্রগতি: ৫৮% সংগৃহীত</span>
+                <span>টার্গেট বাজেট: ৩,৫০,০০০ টাকা</span>
+            </div>
+            <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden">
+                <div id="modalProgressBar" class="bg-blue-600 h-full w-0 transition-all duration-1000 ease-out"></div>
+            </div>
+            <a href="#donate" onclick="closeModal()" class="mt-6 block w-full text-center py-3 bg-blue-600 text-white font-bold text-sm rounded-xl hover:bg-blue-700 shadow-md transition-all">সরাসরি এই ফান্ডে ডোনেট করুন</a>
+        </div>
+    </div>
+
+    <section id="donate" class="py-24 relative z-10 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12 reveal-element">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-xs block mb-2">নিরাপদ ও সহজ গেটওয়ে</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">আপনার ডোনেশন পাঠান</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 reveal-element">
+                <div class="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#D12053]/10 text-[#D12053] flex items-center justify-center font-black text-xs tracking-tighter">bKash</div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">বিকাশ (পার্সোনাল)</p>
+                            <p class="text-sm font-bold text-gray-800 font-mono tracking-wide">01875147498</p>
+                        </div>
+                    </div>
+                    <button onclick="copyNumber('01875147498', this)" class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all cursor-pointer"><i class="fa-regular fa-copy mr-1"></i> কপি</button>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#F7921E]/10 text-[#F7921E] flex items-center justify-center font-black text-xs tracking-tighter">Nagad</div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">নগদ (পার্সোনাল)</p>
+                            <p class="text-sm font-bold text-gray-800 font-mono tracking-wide">01875147498</p>
+                        </div>
+                    </div>
+                    <button onclick="copyNumber('01875147498', this)" class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all cursor-pointer"><i class="fa-regular fa-copy mr-1"></i> কপি</button>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#8C3494]/10 text-[#8C3494] flex items-center justify-center font-black text-xs tracking-tighter">Rocket</div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">রকেট (পার্সোনাল)</p>
+                            <p class="text-sm font-bold text-gray-800 font-mono tracking-wide">01875147498</p>
+                        </div>
+                    </div>
+                    <button onclick="copyNumber('01875147498', this)" class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all cursor-pointer"><i class="fa-regular fa-copy mr-1"></i> কপি</button>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-2xl shadow-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#005A9C]/10 text-[#005A9C] flex items-center justify-center font-black text-xs tracking-tighter">upay</div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide">উপায় (পার্সোনাল)</p>
+                            <p class="text-sm font-bold text-gray-800 font-mono tracking-wide">01875147498</p>
+                        </div>
+                    </div>
+                    <button onclick="copyNumber('01875147498', this)" class="px-3 py-1.5 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg text-xs font-bold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all cursor-pointer"><i class="fa-regular fa-copy mr-1"></i> কপি</button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200/80 rounded-2xl p-6 md:p-10 relative reveal-element shadow-lg shadow-gray-100">
+                <form id="donationForm" class="space-y-6">
+                    <input type="hidden" name="_subject" value="মুহম্মদ ফাউন্ডেশনে নতুন ডোনেশন ডাটা এসেছে!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-2">দাতার সম্পূর্ণ নাম</label>
+                            <input type="text" name="name" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-blue-600 focus:bg-white focus:outline-none rounded-xl text-gray-900 text-sm font-medium transition-all shadow-inner">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-2">ইমেইল অ্যাড্রেস <span class="text-gray-400 font-normal">(ঐচ্ছিক)</span></label>
+                            <input type="email" name="email" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-blue-600 focus:bg-white focus:outline-none rounded-xl text-gray-900 text-sm font-medium transition-all shadow-inner">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-2">মোবাইল নম্বর</label>
+                            <input type="tel" id="phoneNo" name="phone" required placeholder="017xxxxxxxx" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-blue-600 focus:bg-white focus:outline-none rounded-xl text-gray-900 text-sm font-medium transition-all shadow-inner">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold text-gray-700">টাকা পাঠানোর নম্বর (শেষ ৪ ডিজিট)</label>
+                                <label class="flex items-center text-[11px] text-blue-600 cursor-pointer select-none font-bold">
+                                    <input type="checkbox" id="sameNumCheck" class="mr-1 accent-blue-600 rounded"> সেম নম্বর
+                                </label>
+                            </div>
+                            <input type="text" id="senderDigits" name="sender_last_4_digits" required maxlength="4" placeholder="1234" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 focus:border-blue-600 focus:bg-white focus:outline-none rounded-xl text-gray-900 text-sm font-medium transition-all shadow-inner">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2">টাকার পরিমাণ (BDT)</label>
+                        <div class="relative rounded-xl shadow-inner">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 text-sm font-bold">৳</span>
+                            <input type="number" name="amount" required min="10" placeholder="কত টাকা অনুদান দিতে চান?" class="w-full pl-8 pr-4 py-3 bg-gray-50 border border-gray-200 focus:border-blue-600 focus:bg-white focus:outline-none rounded-xl text-lg font-bold text-blue-600 transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-3">পেমেন্ট মেথড সিলেক্ট করুন</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <label class="relative flex items-center justify-center p-4 bg-white border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-all text-center shadow-sm h-12">
+                                <input type="radio" name="payment_method" value="bKash" required class="sr-only peer">
+                                <span class="bkash-btn absolute inset-0 border border-gray-200 rounded-xl flex items-center justify-center text-xs font-bold text-gray-600 transition-all hover:border-[#D12053]/40">বিকাশ</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-4 bg-white border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-all text-center shadow-sm h-12">
+                                <input type="radio" name="payment_method" value="Nagad" class="sr-only peer">
+                                <span class="nagad-btn absolute inset-0 border border-gray-200 rounded-xl flex items-center justify-center text-xs font-bold text-gray-600 transition-all hover:border-[#F7921E]/40">নগদ</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-4 bg-white border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-all text-center shadow-sm h-12">
+                                <input type="radio" name="payment_method" value="Rocket" class="sr-only peer">
+                                <span class="rocket-btn absolute inset-0 border border-gray-200 rounded-xl flex items-center justify-center text-xs font-bold text-gray-600 transition-all hover:border-[#8C3494]/40">রকেট</span>
+                            </label>
+                            <label class="relative flex items-center justify-center p-4 bg-white border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 transition-all text-center shadow-sm h-12">
+                                <input type="radio" name="payment_method" value="Upay" class="sr-only peer">
+                                <span class="upay-btn absolute inset-0 border border-gray-200 rounded-xl flex items-center justify-center text-xs font-bold text-gray-600 transition-all hover:border-[#005A9C]/40">উপায়</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-bold text-sm shadow-md hover:bg-blue-700 transition-all cursor-pointer">
+                        অনুদান সাবমিট করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="successModal" class="fixed inset-0 z-50 bg-gray-900/40 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white max-w-sm w-full rounded-2xl p-8 text-center border border-gray-100 transform scale-95 transition-all duration-300 shadow-xl">
+            <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-5 text-xl scale-0 transition-transform duration-500" id="successIcon">
+                <i class="fa-solid fa-heart-circle-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">ডোনেশন রিসিভড!</h3>
+            <p class="text-gray-500 text-xs font-normal leading-relaxed mb-6">আপনার পাঠানো পেমেন্ট ট্র্যাকিং ইনফরমেশন জমা হয়েছে। ভেরিফিকেশন শেষে ডেটাবেজে আপডেট করা হবে।</p>
+            <button onclick="toggleSuccessModal(false)" class="px-6 py-2 bg-blue-600 text-white font-bold text-xs rounded-lg hover:bg-blue-700 transition-all">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <section id="leaderboard" class="py-24 relative z-10 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12 reveal-element">
+                <span class="text-blue-600 font-bold uppercase tracking-wider text-xs block mb-2">লাইভ ডোনার ডাটাবেজ</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">সম্মানিত কন্ট্রিবিউটর লিডারবোর্ড</h2>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm reveal-element">
+                <div class="w-full overflow-x-auto max-w-full">
+                    <table class="w-full border-collapse text-left text-sm text-gray-700 table-auto">
+                        <thead class="bg-gray-50 uppercase text-[10px] tracking-widest font-bold text-gray-500 border-b border-gray-200">
+                            <tr>
+                                <th scope="col" class="px-2 py-3.5 whitespace-nowrap text-center">র‌্যাংক</th>
+                                <th scope="col" class="px-2 py-3.5 whitespace-nowrap">মহৎ দাতার নাম</th>
+                                <th scope="col" class="px-2 py-3.5 whitespace-nowrap">ফোন নম্বর (সুরক্ষিত)</th>
+                                <th scope="col" class="px-2 py-3.5 text-right whitespace-nowrap">মোট অনুদান</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="divide-y divide-gray-100 font-medium">
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center text-gray-400 font-normal tracking-wide text-xs whitespace-nowrap">
+                                    <i class="fa-solid fa-spinner animate-spin mr-2 text-blue-600"></i> কন্ট্রিবিউটর ডাটা লোড হচ্ছে...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 relative z-10 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal-element">
+                <span class="text-teal-600 font-bold uppercase tracking-wider text-xs block mb-2">আমাদের লক্ষ্য</span>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900">স্বচ্ছতা ও মানবতার ৫টি মূল স্তম্ভ</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2 text-left reveal-element">
+                <div class="p-6 border border-gray-200 bg-gray-50/50 rounded-2xl hover:border-blue-200 transition-all duration-300">
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base mb-4"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h4 class="text-gray-900 font-bold text-base mb-2">১. শতভাগ অডিট ও প্রকাশ্য স্বচ্ছতা</h4>
+                    <p class="text-gray-500 text-xs font-normal leading-relaxed">প্রতিটি প্রজেক্টের খরচের রসিদ, ক্যাশ ভাউচার এবং উপকারভোগীদের তালিকা পাবলিক ক্লাউড ফাইলের মাধ্যমে সবার জন্য উন্মুক্ত রাখা হয়।</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-gray-50/50 rounded-2xl hover:border-blue-200 transition-all duration-300">
+                    <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base mb-4"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h4 class="text-gray-900 font-bold text-base mb-2">২. জিরো অ্যাডমিন কস্ট পলিসি</h4>
+                    <p class="text-gray-500 text-xs font-normal leading-relaxed">দাতাদের দেওয়া ফান্ডের একটি টাকাও প্রাতিষ্ঠানিক বেতন বা বিজ্ঞাপনে ব্যয় হয় না। সকল প্রশাসনিক খরচაცია ফাউন্ডেশনের নিজস্ব তহবিল থেকে মেটানো হয়।</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-gray-50/50 rounded-2xl hover:border-blue-200 transition-all duration-300">
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base mb-4"><i class="fa-solid fa-bullseye"></i></div>
+                    <h4 class="text-gray-900 font-bold text-base mb-2">৩. সরাসরি মাঠপর্যায়ে নিবিড় বন্টন</h4>
+                    <p class="text-gray-500 text-xs font-normal leading-relaxed">কোনো মধ্যস্থতাকারী ছাড়াই আমাদের নিজস্ব ভলান্টিয়ার টিম সরাসরি দুর্গম অঞ্চল ও মাঠপর্যায়ে গিয়ে প্রকৃত হকদারদের যাচাই করে সাহায্য পৌঁছে দেয়।</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-gray-50/50 rounded-2xl hover:border-blue-200 transition-all duration-300">
+                    <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                    <h4 class="text-gray-900 font-bold text-base mb-2">৪. টেকসই ও দীর্ঘমেয়াদী প্রভাব</h4>
+                    <p class="text-gray-500 text-xs font-normal leading-relaxed">আমরা সাময়িক ত্রাণের চেয়ে স্থায়ী সমাধানে বিশ্বাসী। কর্মসংস্থান সৃষ্টি ও শিক্ষার সুযোগ তৈরি করে পরিবারগুলোকে স্বাবলম্বী করাই আমাদের মূল উদ্দেশ্য।</p>
+                </div>
+                <div class="p-6 border border-gray-200 bg-gray-50/50 rounded-2xl hover:border-blue-200 transition-all duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base mb-4"><i class="fa-solid fa-users"></i></div>
+                    <h4 class="text-gray-900 font-bold text-base mb-2">৫. দ্রুত ও জরুরী রেসপন্স টিম</h4>
+                    <p class="text-gray-500 text-xs font-normal leading-relaxed">বন্যা, ঘূর্ণিঝড় বা যেকোনো প্রাকৃতিক দুর্যোগে আমাদের আপদকালীন কুইক-রেসপন্স টিম তাৎক্ষণিকভাবে শুকনো খাবার, পানি ও চিকিৎসা সেবা নিয়ে মাঠে নামে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-900 text-gray-400 pt-20 pb-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            <div class="md:col-span-5 space-y-5 reveal-element">
+                <a href="#" class="flex flex-col items-start group">
+                    <span class="logo-font text-xl font-black tracking-wider leading-none text-white">MUHAMMAD</span>
+                    <span class="logo-font text-[8px] font-bold tracking-[0.35em] text-gray-500 leading-none mt-0.5">FOUNDATION</span>
+                </a>
+                <p class="text-gray-400 text-xs max-w-sm font-normal">
+                    একটি শতভাগ স্বচ্ছ, অলাভজনক এবং অরাজনৈতিক সেবামূলক সংস্থা। সামাজিক সংকট নিরসনে নিবেদিত।
+                </p>
+                <div class="flex items-center space-x-3">
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-colors"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                </div>
+            </div>
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 md:justify-items-end reveal-element">
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white">অফিস লোকেশন</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed max-w-xs font-normal">
+                        গুলশান অ্যাভিনিউ, গুলশান-২, ঢাকা-১২১২, বাংলাদেশ।
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white">অফিসিয়াল যোগাযোগ</h4>
+                    <p class="text-gray-200 text-sm font-bold tracking-wide hover:text-blue-400 transition-colors">
+                        muhammadfoundationbd@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+            <p>&copy; 2026 মুহম্মদ ফাউন্ডেশন। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p class="tracking-wide text-gray-400 font-normal">আস্থার সাথে মানবতার কল্যাণে</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.projectSwiper', {
+            slidesPerView: 'auto',
+            spaceBetween: 24,
+            loop: true,
+            speed: 6000,
+            allowTouchMove: false,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                320: { slidesPerView: 1, spaceBetween: 16 },
+                768: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 3, spaceBetween: 24 }
+            }
+        });
+
+        const menuTrigger = document.getElementById('menuTrigger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const drawer = mobileMenu.firstElementChild;
+        const l1 = document.getElementById('line1');
+        const l2 = document.getElementById('line2');
+        const l3 = document.getElementById('line3');
+        let isMenuOpen = false;
+
+        menuTrigger.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.style.display = 'block';
+                setTimeout(() => {
+                    mobileMenu.classList.add('opacity-100');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+                l1.classList.add('rotate-45', 'translate-y-2');
+                l2.classList.add('opacity-0', 'scale-0');
+                l3.classList.add('-rotate-45', '-translate-y-2');
+            } else {
+                closeDrawer();
+            }
+        });
+
+        function closeDrawer() {
+            isMenuOpen = false;
+            mobileMenu.classList.remove('opacity-100');
+            drawer.classList.add('-translate-x-full');
+            l1.classList.remove('rotate-45', 'translate-y-2');
+            l2.classList.remove('opacity-0', 'scale-0');
+            l3.classList.remove('-rotate-45', '-translate-y-2');
+            setTimeout(() => { mobileMenu.style.display = 'none'; }, 300);
+        }
+
+        const projectData = {
+            1: { cat: "বিশুদ্ধ পানি খাত", title: "উপকূলীয় অঞ্চলে গভীর নলকূপ স্থাপন", desc: "জলবায়ু পরিবর্তনের প্রভাবে দেশের দক্ষিণাঞ্চলীয় উপকূলের ভূগর্ভস্থ পানি অতিরিক্ত লবণাক্ত হয়ে পড়েছে। এই প্রজেক্টের অধীনে খুলনা ও সাতক্ষীরার প্রত্যಂತ গ্রামে ৬০০ ফুটের বেশি গভীর সাবমার্সিবল নলকূপ ও ওয়াটার ফিল্টারিং প্ল্যান্ট স্থাপন করা হচ্ছে যেন হাজারো মানুষ বিশুদ্ধ খাবার পানি পায়।" },
+            2: { cat: "শিক্ষা সহায়তা", title: "সুবিধাবঞ্চিত শিশুদের শিক্ষা সামগ্রী", desc: "দারিদ্র্যের কারণে অনেক শিশু প্রাতিষ্ঠানিক শিক্ষা থেকে ঝরে পড়ে। এই প্রকল্পের মাধ্যমে আমরা পথশিশু এবং চরাঞ্চলের সুবিধাবঞ্চিত শিশুদের মাঝে সম্পূর্ণ বিনামূল্যে সরকারি কারিকুলামের খাতা, কলম, জ্যামিতি বক্স, ব্যাগ এবং পুষ্টিকর টিফিন প্যাক বিতরণ করি।" },
+            3: { cat: "চিকিৎসা তহবিল", title: "জরুরী ও জটিল ব্যাধি চিকিৎসা সহায়তা", desc: "নিয়মিত আয়ের বাইরে বড় কোনো ব্যাধি হলে নিম্নবিত্তদের পরিবার ধ্বংসের মুখে পড়ে। ক্যানসার কেমোথেরাপি, হার্টের রিয়ারিং বা জটিল অপারেশনের রোগীদের সরাসরি লাইফ-সেভিং মেডিসিন সাপোর্ট দেওয়া হয়।" },
+            4: { cat: "শীতবস্ত্র বিতরণ", title: "উত্তরাঞ্চলের শীতার্তদের কম্বল ও সোয়েটার", desc: "শীতকালে উত্তরবঙ্গের কুড়িগ্রাম, পঞ্চগড় ও দিনাজপুরে তীব্র শৈত্যপ্রবাহে দরিদ্র মানুষের জীবন বিপন্ন হয়। টিম পাঠিয়ে মানসম্মত হেভি-ওয়েট কম্বল ও কমফোর্টার সরাসরি প্রকৃত শীতার্ত পরিবার ও খোলা আকাশের নিচে ঘুমানো মানুষের মাঝে বিতরণ নিশ্চিত করা হয়।" },
+            5: { cat: "যাকাত প্রজেক্ট", title: "স্বাবলম্বী কর্মসংস্থান প্রকল্প", desc: "আমরা শুধুমাত্র সাময়ের সাহায্য নয়, স্থায়ী দারিদ্র্য বিমোচনে বিশ্বাস করি। শরীয়াহ সম্মত যাকাত ফান্ডের মাধ্যমে অভাবী পরিবারের সদস্যদের যোগ্যতা অনুযায়ী অটো-রিকশা বা নতুন সেলাই মেশিন কিনে দেওয়া হয়।" }
+        };
+
+        const modal = document.getElementById('projectModal');
+        const progressBar = document.getElementById('modalProgressBar');
+
+        function openModal(id) {
+            const data = projectData[id];
+            document.getElementById('modalCategory').innerText = data.cat;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDesc').innerText = data.desc;
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modal.firstElementChild.classList.remove('scale-95');
+                progressBar.style.width = '58%';
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove('opacity-100');
+            modal.firstElementChild.classList.add('scale-95');
+            progressBar.style.width = '0%';
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+
+        const phoneNoInput = document.getElementById('phoneNo');
+        const senderDigitsInput = document.getElementById('senderDigits');
+        const sameNumCheck = document.getElementById('sameNumCheck');
+
+        sameNumCheck.addEventListener('change', function() {
+            if (this.checked) {
+                const phoneVal = phoneNoInput.value.trim();
+                if (phoneVal.length >= 4) {
+                    senderDigitsInput.value = phoneVal.slice(-4);
+                    senderDigitsInput.setAttribute('readonly', true);
+                    senderDigitsInput.classList.add('opacity-50');
+                } else {
+                    alert("দয়া করে প্রথমে উপরে সম্পূর্ণ মোবাইল নম্বরটি সঠিকভাবে লিখুন।");
+                    this.checked = false;
+                }
+            } else {
+                senderDigitsInput.removeAttribute('readonly');
+                senderDigitsInput.classList.remove('opacity-50');
+                senderDigitsInput.value = "";
+            }
+        });
+
+        function copyNumber(number, button) {
+            navigator.clipboard.writeText(number).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = `<i class="fa-solid fa-check mr-1 text-emerald-500"></i> কপি হয়েছে!`;
+                button.classList.remove('bg-gray-50', 'text-gray-600');
+                button.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                    button.classList.add('bg-gray-50', 'text-gray-600');
+                }, 2000);
+            }).catch(err => {
+                console.error('কপি করতে ব্যর্থ হয়েছে: ', err);
+            });
+        }
+
+        const form = document.getElementById('donationForm');
+        const successModal = document.getElementById('successModal');
+        const successIcon = document.getElementById('successIcon');
+
+        function toggleSuccessModal(show) {
+            if(show) {
+                successModal.style.display = 'flex';
+                setTimeout(() => {
+                    successModal.classList.add('opacity-100');
+                    successModal.firstElementChild.classList.remove('scale-95');
+                    successIcon.classList.remove('scale-0');
+                    successIcon.classList.add('scale-100');
+                }, 10);
+            } else {
+                successModal.classList.remove('opacity-100');
+                successModal.firstElementChild.classList.add('scale-95');
+                successIcon.classList.remove('scale-100');
+                successIcon.classList.add('scale-0');
+                setTimeout(() => { successModal.style.display = 'none'; }, 300);
+            }
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "ডাটা প্রসেস হচ্ছে...";
+
+            fetch("https://formsubmit.co/ajax/muhammadfoundationbd@gmail.com", {
+                method: "POST",
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "অনুদান সাবমিট করুন";
+                form.reset();
+                if (sameNumCheck.checked) sameNumCheck.checked = false;
+                senderDigitsInput.removeAttribute('readonly');
+                senderDigitsInput.classList.remove('opacity-50');
+                toggleSuccessModal(true);
+            })
+            .catch(() => {
+                alert("ত্রুটি ঘটেছে। আবার চেষ্টা করুন।");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "অনুদান সাবমিট করুন";
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const leaderboardBody = document.getElementById('leaderboardBody');
+            fetch('./leaderboard.json')
+                .then(res => res.json())
+                .then(data => {
+                    leaderboardBody.innerHTML = '';
+                    data.slice(0, 10).forEach((donor, index) => {
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-gray-50/85 border-b border-gray-100 transition-colors text-[11px] sm:text-xs";
+                        
+                        const rawPhone = donor.phone.trim();
+                        const formattedPhone = rawPhone.length >= 11 
+                            ? `${rawPhone.substring(0, 3)}xxxxx${rawPhone.slice(-3)}` 
+                            : rawPhone;
+
+                        tr.innerHTML = `
+                            <td class="px-2 py-2.5 font-bold text-blue-600 whitespace-nowrap text-center">${index + 1}</td>
+                            <td class="px-2 py-2.5 text-gray-900 font-semibold whitespace-nowrap">${donor.name}</td>
+                            <td class="px-2 py-2.5 font-mono text-gray-500 whitespace-nowrap">${formattedPhone}</td>
+                            <td class="px-2 py-2.5 text-right font-bold text-teal-600 whitespace-nowrap">${Number(donor.amount).toLocaleString()} BDT</td>
+                        `;
+                        leaderboardBody.appendChild(tr);
+                    });
+                })
+                .catch(() => {
+                    leaderboardBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-red-500 text-xs font-normal whitespace-nowrap">ডাটাবেজ বর্তমানে অফলাইন রয়েছে।</td></tr>`;
+                });
+        });
+
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
