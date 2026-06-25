@@ -660,5 +660,35 @@
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
     </script>
+
+<script>
+    // রাইট ক্লিক বন্ধ করা
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // কিবোর্ড শর্টকাট বন্ধ করা
+    document.onkeydown = function(e) {
+        // F12 বোতাম বন্ধ
+        if(e.keyCode == 123) {
+            return false;
+        }
+        // Ctrl+Shift+I (Inspect Element) বন্ধ
+        if(e.ctrlKey && e.shiftKey && e.italicKey == 'I'.charCodeAt(0)) {
+            return false;
+        }
+        // Ctrl+Shift+C (Inspect Element element selector) বন্ধ
+        if(e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
+            return false;
+        }
+        // Ctrl+Shift+J (Console) বন্ধ
+        if(e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+            return false;
+        }
+        // Ctrl+U (View Source) বন্ধ
+        if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+            return false;
+        }
+    };
+</script>
+    
 </body>
 </html>
